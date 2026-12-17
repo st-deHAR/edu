@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مضمار الديرة: تحدّي العقول</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cairo', 'sans-serif'],
+            body: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FDF8F0',
+              100: '#F7EBD5',
+              200: '#EDD4A7',
+              400: '#D9A755',
+              500: '#C48B32',
+              700: '#8F5B1B',
+              900: '#4A2C0A',
+            },
+            oasis: {
+              500: '#0E7C7B',
+              600: '#0A5E5E',
+              700: '#074445',
+              900: '#04292B',
+            },
+            alula: {
+              400: '#D47B52',
+              600: '#A65232',
+              800: '#5C2918',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #062F33 0%, #0E5A5C 40%, #B87B32 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .glass-light {
+      background: rgba(253, 248, 240, 0.94);
+      color: #1F2937;
+      border: 2px solid rgba(217, 167, 85, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(180deg, #F5CB6C 0%, #D99B30 100%);
+      color: #3D2306;
+      border-bottom: 4px solid #966010;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 8px 20px rgba(217, 155, 48, 0.35);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+    .btn-gold:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #17A29F 0%, #0C6B6C 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid #064042;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 8px 20px rgba(12, 107, 108, 0.35);
+    }
+    .btn-teal:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+    .btn-teal:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Stage backgrounds */
+    .theme-diriyah {
+      background: linear-gradient(160deg, #5E3614 0%, #9E5E24 48%, #E2B36B 100%);
+    }
+    .theme-alula {
+      background: linear-gradient(160deg, #471D12 0%, #8C3B24 48%, #D98A54 100%);
+    }
+    .theme-jeddah {
+      background: linear-gradient(160deg, #042836 0%, #0B5E73 50%, #1CA3A8 100%);
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.4s ease;
+    }
+
+    /* Custom range slider for interactive puzzles */
+    input[type="range"].game-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0E7C7B, #E5B24E);
+      outline: none;
+    }
+    input[type="range"].game-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid #C48B32;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle geometric pattern overlay */
+    .saudi-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Smooth avatar transition along track */
+    #track-avatar {
+      transition: right 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Balance beam rotation */
+    #balance-beam {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+  </style>
+</head>
+<body class="saudi-pattern flex flex-col min-h-screen">
+
+  <!-- Top Utility Header -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shadow-inner">
+        <!-- Minimal Saudi Star/Compass Emblem SVG -->
+        <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-display font-extrabold text-sm sm:text-base leading-tight text-amber-200">مضمار الديرة</div>
+        <div class="text-[11px] sm:text-xs text-white/75">مسابقة التعلّم عبر اللعب • سافي × وزارة التعليم</div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Score pill -->
+      <div class="glass-panel rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+        <span class="text-amber-300">★</span>
+        <span id="header-score">0</span>
+      </div>
+      <!-- Home button -->
+      <button id="btn-home-top" title="القائمة الرئيسية" class="hidden glass-panel hover:bg-white/20 rounded-full p-2 transition cursor-pointer" aria-label="القائمة الرئيسية">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/>
+        </svg>
+      </button>
+      <!-- Sound Toggle -->
+      <button id="btn-sound" title="تشغيل/كتم الصوت" class="glass-panel hover:bg-white/20 rounded-full p-2 transition cursor-pointer" aria-label="كتم أو تشغيل الصوت">
+        <svg id="icon-sound-on" class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+        </svg>
+        <svg id="icon-sound-off" class="w-5 h-5 text-white/50 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-8 pt-2 flex flex-col justify-center">
+
+    <!-- ==================== 1. LANDING / MAIN MENU ==================== -->
+    <section id="screen-menu" class="animate-pop flex flex-col items-center text-center gap-6 py-4">
+      <!-- Hero Visual Card -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 w-full relative overflow-hidden">
+        <!-- Decorative SVG Desert Skyline -->
+        <svg class="w-full max-w-md mx-auto mb-4 animate-float drop-shadow-lg" viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sun / Moon glow -->
+          <circle cx="210" cy="68" r="46" fill="url(#sunGrad)" opacity="0.9"/>
+          <!-- Back dunes -->
+          <path d="M0 130 Q105 78 210 112 T420 105 L420 150 L0 150 Z" fill="#C98A3A" opacity="0.55"/>
+          <!-- Diriyah Mudbrick Silhouette -->
+          <g fill="#5B3412">
+            <rect x="65" y="75" width="46" height="55" rx="3"/>
+            <polygon points="65,75 73,65 81,75 89,65 97,75 105,65 111,75"/>
+            <rect x="82" y="95" width="12" height="16" rx="2" fill="#F6D17A" opacity="0.8"/>
+          </g>
+          <!-- AlUla Arch / Rock Silhouette -->
+          <g fill="#8A3E24">
+            <path d="M175 130 L175 82 Q210 42 245 82 L245 130 L225 130 L225 96 Q210 78 195 96 L195 130 Z"/>
+          </g>
+          <!-- Jeddah Fountain / Lighthouse -->
+          <g fill="#0A5E6B">
+            <rect x="315" y="68" width="18" height="62" rx="3"/>
+            <circle cx="324" cy="62" r="8" fill="#4CE0D2"/>
+            <path d="M295 128 Q324 114 355 128" stroke="#5CE1E6" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Foreground Sand Curve -->
+          <path d="M0 134 Q140 115 280 132 T420 126 L420 150 L0 150 Z" fill="#F3C972"/>
+          <defs>
+            <linearGradient id="sunGrad" x1="210" y1="22" x2="210" y2="114" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFE699"/>
+              <stop offset="1" stop-color="#E58F32"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <span class="inline-block px-4 py-1 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-3">
+          مغامرة تعليمية تفاعلية • 3 معالم سعودية
+        </span>
+
+        <h1 class="font-display font-black text-3xl sm:text-5xl text-white drop-shadow-md mb-3">
+          مضمار الديرة: <span class="text-amber-300">تحدّي العقول</span>
+        </h1>
+
+        <p class="text-white/90 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-7">
+          انطلق في رحلة ذكاء ومغامرة عبر <strong>الدرعية التاريخية</strong>، <strong>واحة العُلا</strong>، و<strong>واجهة جدة البحرية</strong>.
+          حلّ ألغاز الرياضيات والفيزياء والعلوم بطريقة عملية ممتعة لفتح البوابات وجمع أوسمة المملكة!
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
+          <button id="btn-start" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-2xl font-display font-extrabold text-lg cursor-pointer flex items-center justify-center gap-2">
+            <span>ابدأ المغامرة</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+
+          <button id="btn-how-to" class="glass-panel hover:bg-white/20 w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg cursor-pointer transition">
+            طريقة اللعب
+          </button>
+        </div>
+
+        <!-- Quick Stats / Badges Preview -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-4 border-t border-white/15">
+          <div class="text-center">
+            <div class="text-xs text-white/70">أعلى نتيجة</div>
+            <div id="menu-highscore" class="font-display font-extrabold text-lg sm:text-xl text-amber-300">0</div>
+          </div>
+          <div class="text-center border-x border-white/15">
+            <div class="text-xs text-white/70">الأوسمة</div>
+            <div id="menu-badges-count" class="font-display font-extrabold text-lg sm:text-xl text-teal-200">0 / 3</div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs text-white/70">النجوم</div>
+            <div id="menu-stars-count" class="font-display font-extrabold text-lg sm:text-xl text-amber-200">0 / 9</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STAGE MAP SCREEN ==================== -->
+    <section id="screen-map" class="hidden animate-pop flex flex-col gap-5 py-2">
+      <div class="text-center">
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-white mb-1">خريطة مراحل المملكة</h2>
+        <p class="text-white/80 text-sm sm:text-base">اختر معلماً لبدء التحدي وافتح جميع البوابات الثلاث</p>
+      </div>
+
+      <div id="stages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="hidden animate-pop flex flex-col gap-4">
+      <!-- Top HUD: Stage Info, Hearts, Streak, Score -->
+      <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="btn-back-map" class="bg-white/10 hover:bg-white/20 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1">
+            <span>خريطة المراحل</span>
+          </button>
+          <div>
+            <h3 id="hud-stage-title" class="font-display font-extrabold text-sm sm:text-lg text-amber-200 leading-tight">الدرعية التاريخية</h3>
+            <div id="hud-challenge-counter" class="text-xs text-white/80">تحدّي 1 من 3</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Hearts -->
+          <div id="hud-hearts" class="flex items-center gap-1 text-lg" aria-label="الأرواح"></div>
+          <!-- Streak -->
+          <div id="hud-streak" class="hidden px-2.5 py-1 rounded-full bg-amber-400/25 border border-amber-300/50 text-amber-200 text-xs font-bold">
+            🔥 ×<span id="hud-streak-val">1</span>
+          </div>
+          <!-- Timer -->
+          <div class="px-3 py-1 rounded-full bg-black/25 text-xs sm:text-sm font-bold font-mono text-white" id="hud-timer">00:00</div>
+        </div>
+      </div>
+
+      <!-- Visual Progress Track -->
+      <div id="track-container" class="rounded-2xl p-4 sm:p-5 relative overflow-hidden theme-diriyah border border-white/20 shadow-lg">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold text-white/85 mb-6 relative z-10">
+          <span>بداية المضمار</span>
+          <span id="track-landmark-label">بوابة الدرعية</span>
+        </div>
+
+        <div class="relative h-4 bg-black/30 rounded-full flex items-center">
+          <!-- Progress fill -->
+          <div id="track-progress-fill" class="absolute right-0 h-4 bg-gradient-to-l from-amber-300 to-teal-300 rounded-full transition-all duration-700" style="width: 10%;"></div>
+
+          <!-- Checkpoints -->
+          <div class="absolute right-[10%] w-3.5 h-3.5 rounded-full bg-white border-2 border-amber-600 z-10"></div>
+          <div class="absolute right-[42%] w-3.5 h-3.5 rounded-full bg-white/80 border-2 border-amber-600 z-10"></div>
+          <div class="absolute right-[72%] w-3.5 h-3.5 rounded-full bg-white/80 border-2 border-amber-600 z-10"></div>
+          <div class="absolute left-1 -top-4 text-2xl z-10" id="track-gate-icon">🏰</div>
+
+          <!-- Player Avatar -->
+          <div id="track-avatar" class="absolute -top-6 z-20 flex flex-col items-center" style="right: 6%;">
+            <div class="w-10 h-10 rounded-full bg-white border-2 border-amber-400 shadow-lg flex items-center justify-center">
+              <!-- Explorer Avatar SVG -->
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="14" r="7" fill="#F2C094"/>
+                <path d="M10 13C10 8 14 5 18 5C22 5 26 8 26 13" fill="#0E7C7B"/>
+                <rect x="9" y="12" width="18" height="3" rx="1.5" fill="#C48B32"/>
+                <circle cx="15.5" cy="14" r="1.2" fill="#2B2118"/>
+                <circle cx="20.5" cy="14" r="1.2" fill="#2B2118"/>
+                <path d="M15.5 17.5C16.8 18.8 19.2 18.8 20.5 17.5" stroke="#8C4A2F" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M10 31C10 24.5 13.5 22 18 22C22.5 22 26 24.5 26 31" fill="#0E7C7B"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Challenge Card -->
+      <div id="challenge-card" class="glass-light rounded-3xl p-5 sm:p-7 flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span id="challenge-subject-badge" class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-2">
+              الرياضيات والنسب
+            </span>
+            <h3 id="challenge-title" class="font-display font-black text-xl sm:text-2xl text-gray-900">
+              عنوان التحدي
+            </h3>
+          </div>
+          <button id="btn-hint" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span>💡</span>
+            <span>تلميح تعليمي</span>
+          </button>
+        </div>
+
+        <p id="challenge-story" class="text-gray-700 text-sm sm:text-base leading-relaxed">
+          نص القصة والتحدي...
+        </p>
+
+        <!-- Hint Box -->
+        <div id="hint-box" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-sm text-amber-950 leading-relaxed">
+        </div>
+
+        <!-- Interactive Mini-game Area -->
+        <div id="interactive-area" class="w-full rounded-2xl bg-white border border-gray-200 p-4 sm:p-5 shadow-inner">
+          <!-- Rendered dynamically based on challenge type -->
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 text-sm sm:text-base font-bold leading-relaxed"></div>
+
+        <!-- Submit / Next Row -->
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <button id="btn-submit-answer" class="btn-teal px-7 py-3 rounded-2xl font-display font-extrabold text-base cursor-pointer">
+            تحقق من الإجابة
+          </button>
+          <button id="btn-next-challenge" class="hidden btn-gold px-7 py-3 rounded-2xl font-display font-extrabold text-base cursor-pointer">
+            التالي ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STAGE COMPLETE / VICTORY SCREEN ==================== -->
+    <section id="screen-result" class="hidden animate-pop flex flex-col items-center text-center gap-5 py-4">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 w-full max-w-2xl">
+        <div id="result-badge-icon" class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-amber-300/20 border-2 border-amber-300 flex items-center justify-center text-5xl animate-float shadow-xl">
+          🏆
+        </div>
+
+        <h2 id="result-title" class="font-display font-black text-3xl sm:text-4xl text-white mb-2">
+          أحسنت يا بطل!
+        </h2>
+        <p id="result-subtitle" class="text-white/85 text-sm sm:text-base mb-5">
+          لقد فتحت بوابة المعلم بنجاح وحصلت على وسام جديد!
+        </p>
+
+        <!-- Stars Earned -->
+        <div id="result-stars" class="flex items-center justify-center gap-2 text-4xl sm:text-5xl mb-6"></div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-3 gap-3 mb-7">
+          <div class="bg-white/10 rounded-2xl p-3">
+            <div class="text-xs text-white/70">نقاط المرحلة</div>
+            <div id="result-score" class="font-display font-extrabold text-xl text-amber-300">0</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3">
+            <div class="text-xs text-white/70">الوقت</div>
+            <div id="result-time" class="font-display font-extrabold text-xl text-teal-200">00:00</div>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3">
+            <div class="text-xs text-white/70">الوسام</div>
+            <div id="result-badge-name" class="font-display font-bold text-sm sm:text-base text-white mt-1">-</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="btn-result-next" class="btn-gold w-full sm:w-auto px-7 py-3 rounded-2xl font-display font-extrabold text-base cursor-pointer">
+            المرحلة التالية
+          </button>
+          <button id="btn-result-map" class="glass-panel hover:bg-white/20 w-full sm:w-auto px-7 py-3 rounded-2xl font-display font-bold text-base cursor-pointer transition">
+            خريطة المراحل
+          </button>
+          <button id="btn-result-replay" class="bg-white/10 hover:bg-white/20 w-full sm:w-auto px-6 py-3 rounded-2xl font-display font-bold text-base cursor-pointer transition">
+            إعادة المحاولة
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+  <div id="modal-how-to" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-light rounded-3xl p-6 sm:p-8 max-w-lg w-full relative animate-pop">
+      <button id="btn-close-modal" class="absolute left-4 top-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold cursor-pointer">✕</button>
+      <h3 class="font-display font-black text-2xl text-teal-900 mb-4">طريقة اللعب 🎯</h3>
+      <ul class="space-y-3 text-gray-700 text-sm sm:text-base leading-relaxed mb-6">
+        <li class="flex items-start gap-2.5">
+          <span class="text-lg">🗺️</span>
+          <span>اختر مرحلة من <strong>خريطة المملكة</strong>: الدرعية التاريخية، واحة العُلا، أو واجهة جدة البحرية.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-lg">🧩</span>
+          <span>في كل مرحلة <strong>3 تحديات تفاعلية</strong> (موازنة جسور، توجيه مرايا شمسية، اختيار مسارات ونسب).</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-lg">💡</span>
+          <span>إذا احتجت مساعدة، اضغط على <strong>«تلميح تعليمي»</strong> لتفهم الفكرة العلمية دون خسارة الأرواح.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-lg">🏅</span>
+          <span>اجمع <strong>النجوم والأوسمة</strong> وحقق أعلى نتيجة عبر الإجابات المتتالية الصحيحة!</span>
+        </li>
+      </ul>
+      <button id="btn-modal-ok" class="btn-teal w-full py-3 rounded-2xl font-display font-extrabold text-base cursor-pointer">
+        فهمت، لنبدأ!
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center text-white/60 text-xs py-3 px-4">
+    صُمّمت اللعبة لمسابقة «التعلّم عبر اللعب» — مجموعة سافي للألعاب الإلكترونية × وزارة التعليم
+  </footer>
+
+  <!-- ==================== GAME SCRIPT ==================== -->
+  <script>
+    /* ---------- Web Audio API Sound Effects (Zero external files) ---------- */
+    class SoundEngine {
+      constructor() {
+        this.muted = false;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+      }
+      playTone(freq, duration = 0.16, type = 'sine', volume = 0.12) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      }
+      click() { this.playTone(520, 0.08, 'triangle', 0.08); }
+      success() {
+        this.playTone(523, 0.12, 'sine', 0.13);
+        setTimeout(() => this.playTone(659, 0.12, 'sine', 0.13), 100);
+        setTimeout(() => this.playTone(784, 0.22, 'sine', 0.15), 200);
+      }
+      error() {
+        this.playTone(220, 0.16, 'sawtooth', 0.09);
+        setTimeout(() => this.playTone(175, 0.22, 'sawtooth', 0.09), 130);
+      }
+      victory() {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 0.24, 'triangle', 0.14), i * 110);
+        });
+      }
+    }
+    const sfx = new SoundEngine();
+
+    /* ---------- Game Data: 3 Saudi Landmarks × 3 Interactive Challenges ---------- */
+    const STAGES = [
+      {
+        id: 0,
+        title: 'الدرعية التاريخية',
+        landmark: 'بوابة الطريف',
+        subject: 'الرياضيات والنسب والهندسة',
+        themeClass: 'theme-diriyah',
+        icon: '🏰',
+        badgeName: 'وسام الدرعية',
+        description: 'اكتشف أسرار العمارة الطينية عبر تحديات النسب، التوازن، والزوايا الهندسية.',
+        challenges: [
+          {
+            type: 'balance',
+            subject: 'الرياضيات والتوازن',
+            title: 'موازنة جسر الطريف',
+            story: 'يحمل الطرف الأيمن من الجسر الخشبي 30 كجم من حجارة الطين. حرّك الثقل في الطرف الأيسر ليتوازن الجسر تماماً وتتمكن من العبور!',
+            hint: 'لكي يتوازن الجسر يجب أن يتساوى الوزن في الطرفين. لدينا 30 كجم على اليمين، فكم كجم نحتاج على اليسار؟',
+            leftWeightFixed: 30,
+            min: 5,
+            max: 60,
+            step: 5,
+            target: 30,
+            unit: 'كجم',
+            explanation: 'رائع! تساوي الكتلتين (30 = 30 كجم) يحقق الاتزان الميكانيكي للجسر.'
+          },
+          {
+            type: 'choice',
+            subject: 'النسب والخلط',
+            title: 'خلطة الطين الأصلية',
+            story: 'لترميم جدار في حي الطريف نحتاج نسبة 2 تربة إلى 1 ماء. إذا استخدمنا 6 أكياس تربة، فكم دلو ماء نحتاج؟',
+            hint: 'النسبة 2 : 1 تعني أن كمية الماء نصف كمية التربة. اقسم 6 على 2.',
+            options: [
+              { label: '2 دلو ماء', value: 2 },
+              { label: '3 دلاء ماء', value: 3 },
+              { label: '4 دلاء ماء', value: 4 },
+              { label: '6 دلاء ماء', value: 6 }
+            ],
+            correct: 3,
+            explanation: 'أحسنت! بما أن النسبة 2 إلى 1، فإن 6 ÷ 2 = 3 دلاء ماء بالضبط.'
+          },
+          {
+            type: 'slider',
+            subject: 'الهندسة والزوايا',
+            title: 'قوس البوابة النجدية',
+            story: 'اضبط زاوية ميل الدعامة الخشبية للبوابة لتشكّل زاوية قائمة مثالية مع الأرض تضمن ثباتها.',
+            hint: 'الزاوية القائمة قياسها بالدرجات هو رقم مشهور بين 80° و100°!',
+            min: 30,
+            max: 150,
+            step: 5,
+            target: 90,
+            tolerance: 0,
+            unit: '°',
+            visual: 'angle',
+            explanation: 'ممتاز! الزاوية القائمة قياسها 90° وهي الأقوى لتحمل وزن البوابة.'
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: 'واحة العُلا',
+        landmark: 'مرايا العُلا',
+        subject: 'الفيزياء والطاقة والمنطق',
+        themeClass: 'theme-alula',
+        icon: '🏜️',
+        badgeName: 'وسام العُلا',
+        description: 'استخدم قوة الشمس والطاقة والمنطق الفيزيائي لفتح أسرار الصخور الشاهقة.',
+        challenges: [
+          {
+            type: 'slider',
+            subject: 'الفيزياء والطاقة الشمسية',
+            title: 'توجيه ألواح الطاقة نحو الشمس',
+            story: 'شمس العُلا ساطعة! اضبط زاوية اللوح الشمسي عند 45° للحصول على أقصى طاقة وتشغيل بوابة المسرح.',
+            hint: 'اسحب المؤشر ببطء حتى يتوقف عند الدرجة 45° بالضبط.',
+            min: 10,
+            max: 85,
+            step: 5,
+            target: 45,
+            tolerance: 0,
+            unit: '°',
+            visual: 'solar',
+            explanation: 'عبقري! زاوية 45° وجّهت الأشعة بأفضل كفاءة لتشغيل البوابة.'
+          },
+          {
+            type: 'sequence',
+            subject: 'المنطق والدوائر الكهربائية',
+            title: 'ترتيب تشغيل مضخة الواحة',
+            story: 'انقر على البطاقات بالترتيب الصحيح لتشغيل مضخة الري بالطاقة الشمسية:',
+            hint: 'نبدأ دائماً بالتقاط ضوء الشمس، ثم تحويله إلى كهرباء، ثم تشغيل المضخة، وأخيراً ري النخيل.',
+            steps: [
+              { id: 'sun', label: 'التقاط ضوء الشمس', icon: '☀️' },
+              { id: 'conv', label: 'تحويل الضوء لكهرباء', icon: '⚡' },
+              { id: 'pump', label: 'تشغيل مضخة الماء', icon: '⚙️' },
+              { id: 'palm', label: 'ري واحة النخيل', icon: '🌴' }
+            ],
+            correctOrder: ['sun', 'conv', 'pump', 'palm'],
+            explanation: 'تسلسل منطقي مثالي! هذا هو مبدأ تحول الطاقة الشمسية إلى طاقة كهربائية ثم حركية.'
+          },
+          {
+            type: 'choice',
+            subject: 'الفيزياء والصدى',
+            title: 'صدى جبال العُلا',
+            story: 'المسافة إلى الجبل تساوي نصف المسافة التي يقطعها الصوت ذهاباً وإياباً. إذا قطع الصوت 600 متر ذهاباً وإياباً، كم يبعد الجبل عنك؟',
+            hint: 'الصوت يذهب للجبل ويعود، لذا المسافة الواحدة = المسافة الكلية ÷ 2.',
+            options: [
+              { label: '150 متراً', value: 150 },
+              { label: '300 متر', value: 300 },
+              { label: '450 متراً', value: 450 },
+              { label: '600 متر', value: 600 }
+            ],
+            correct: 300,
+            explanation: 'مذهل! لأن الصوت يقطع المسافة مرتين، فبُعد الجبل هو 600 ÷ 2 = 300 متر.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: 'واجهة جدة البحرية',
+        landmark: 'نافورة جدة',
+        subject: 'العلوم والبيئة وحل المشكلات',
+        themeClass: 'theme-jeddah',
+        icon: '🌊',
+        badgeName: 'وسام جدة',
+        description: 'احمِ البحر الأحمر وطبّق مبادئ الاستدامة والعلوم البحرية للوصول لخط النهاية.',
+        challenges: [
+          {
+            type: 'choice',
+            subject: 'العلوم والبيئة',
+            title: 'حماية الشُّعَب المرجانية',
+            story: 'وجد فريقك مخلفات بلاستيكية قرب الشاطئ. أي تصرف هو الأفضل لحماية الكائنات البحرية؟',
+            hint: 'إعادة التدوير تمنع وصول البلاستيك للبحر وتحافظ على الشعاب المرجانية.',
+            options: [
+              { label: 'تركها على الرمل حتى تجف', value: 'leave' },
+              { label: 'فرزها وإرسالها لإعادة التدوير', value: 'recycle' },
+              { label: 'دفنها تحت رمال الشاطئ', value: 'bury' },
+              { label: 'رميها بعيداً في الماء', value: 'throw' }
+            ],
+            correct: 'recycle',
+            explanation: 'أحسنت يا بطل البيئة! فرز البلاستيك وإعادة تدويره يحمي السلاحف والشعاب المرجانية.'
+          },
+          {
+            type: 'slider',
+            subject: 'الكيمياء وتحلية المياه',
+            title: 'درجة نقاء ماء الشرب',
+            story: 'في محطة التحلية، يجب ضبط نسبة الأملاح في الماء العذب عند 0.5% أو أقل ليكون صالحاً للشرب. اضبط المؤشر عند 0.5%.',
+            hint: 'اسحب المؤشر إلى اليسار حتى يصل إلى القيمة 0.5%.',
+            min: 0.5,
+            max: 5.0,
+            step: 0.5,
+            target: 0.5,
+            tolerance: 0,
+            unit: '%',
+            visual: 'water',
+            explanation: 'ممتاز! انخفاض الأملاح يجعل الماء عذباً وصحياً للاستخدام البشري.'
+          },
+          {
+            type: 'sequence',
+            subject: 'علوم البيئة والطاقة النظيفة',
+            title: 'خطة مدينة ساحلية مستدامة',
+            story: 'رتّب خطوات إنشاء كورنيش صديق للبيئة بالترتيب الصحيح:',
+            hint: 'ابدأ بدراسة البيئة، ثم تصميم الطاقة النظيفة، ثم التشجير، وأخيراً متابعة النظافة.',
+            steps: [
+              { id: 'study', label: 'دراسة البيئة الساحلية', icon: '🔍' },
+              { id: 'energy', label: 'تركيب إنارة شمسية', icon: '💡' },
+              { id: 'trees', label: 'زراعة أشجار المانغروف', icon: '🌿' },
+              { id: 'clean', label: 'مراقبة نظافة الشاطئ', icon: '♻️' }
+            ],
+            correctOrder: ['study', 'energy', 'trees', 'clean'],
+            explanation: 'رائع جداً! لقد أنشأت نموذجاً متكاملاً للاستدامة البيئية في واجهة جدة.'
+          }
+        ]
+      }
+    ];
+
+    /* ---------- Persistent Progress State ---------- */
+    const STORAGE_KEY = 'dirah_track_progress_v1';
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        highScore: 0,
+        unlockedStage: 0,
+        stars: [0, 0, 0],
+        badges: [false, false, false]
+      };
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    let progress = loadProgress();
+    let state = {
+      stageIndex: 0,
+      challengeIndex: 0,
+      score: 0,
+      stageScore: 0,
+      hearts: 3,
+      streak: 0,
+      seconds: 0,
+      timerId: null,
+      answeredCurrent: false,
+      selectedChoice: null,
+      selectedSequence: [],
+      sliderValue: null
+    };
+
+    /* ---------- DOM References ---------- */
+    const screens = {
+      menu: document.getElementById('screen-menu'),
+      map: document.getElementById('screen-map'),
+      game: document.getElementById('screen-game'),
+      result: document.getElementById('screen-result')
+    };
+
+    function showScreen(name) {
+      Object.keys(screens).forEach(k => screens[k].classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      const homeTop = document.getElementById('btn-home-top');
+      if (name === 'menu') homeTop.classList.add('hidden');
+      else homeTop.classList.remove('hidden');
+      if (name !== 'game' && state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      updateHeaderAndMenuStats();
+    }
+
+    function updateHeaderAndMenuStats() {
+      document.getElementById('header-score').textContent = state.score;
+      document.getElementById('menu-highscore').textContent = progress.highScore;
+      const bCount = progress.badges.filter(Boolean).length;
+      const sCount = progress.stars.reduce((a, b) => a + b, 0);
+      document.getElementById('menu-badges-count').textContent = `${bCount} / 3`;
+      document.getElementById('menu-stars-count').textContent = `${sCount} / 9`;
+    }
+
+    /* ---------- Stage Map Rendering ---------- */
+    function renderStageMap() {
+      const grid = document.getElementById('stages-grid');
+      grid.innerHTML = '';
+
+      STAGES.forEach((stage, idx) => {
+        const isUnlocked = idx <= progress.unlockedStage;
+        const stars = progress.stars[idx] || 0;
+        const badgeDone = progress.badges[idx];
+
+        const card = document.createElement('div');
+        card.className = `rounded-3xl p-5 flex flex-col justify-between gap-4 border transition-all relative overflow-hidden ${
+          isUnlocked
+            ? `${stage.themeClass} border-amber-200/40 shadow-xl hover:-translate-y-1 cursor-pointer`
+            : 'bg-white/10 border-white/15 opacity-75 cursor-not-allowed'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-4xl">${isUnlocked ? stage.icon : '🔒'}</span>
+              <div class="flex items-center gap-0.5 text-lg">
+                ${[1, 2, 3].map(n => `<span class="${n <= stars ? 'text-amber-300' : 'text-white/25'}">★</span>`).join('')}
+              </div>
+            </div>
+            <div class="text-xs font-bold text-amber-200/90 mb-1">المرحلة ${idx + 1} • ${stage.subject}</div>
+            <h3 class="font-display font-black text-xl text-white mb-2">${stage.title}</h3>
+            <p class="text-white/85 text-xs sm:text-sm leading-relaxed">${stage.description}</p>
+          </div>
+          <div class="pt-3 border-t border-white/20 flex items-center justify-between">
+            <span class="text-xs font-bold ${badgeDone ? 'text-teal-200' : 'text-white/75'}">
+              ${badgeDone ? `🏅 ${stage.badgeName}` : isUnlocked ? 'جاهزة للّعب' : 'أكمل المرحلة السابقة'}
+            </span>
+            <button class="px-4 py-1.5 rounded-xl text-xs font-display font-extrabold ${
+              isUnlocked ? 'bg-amber-300 text-amber-950' : 'bg-white/20 text-white/60'
+            }">
+              ${isUnlocked ? 'العب الآن' : 'مغلقة'}
+            </button>
+          </div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener('click', () => {
+            sfx.click();
+            startStage(idx);
+          });
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------- Start Stage ---------- */
+    function startStage(stageIdx) {
+      state.stageIndex = stageIdx;
+      state.challengeIndex = 0;
+      state.stageScore = 0;
+      state.hearts = 3;
+      state.streak = 0;
+      state.seconds = 0;
+      state.answeredCurrent = false;
+
+      const stage = STAGES[stageIdx];
+      document.getElementById('hud-stage-title').textContent = stage.title;
+      document.getElementById('track-landmark-label').textContent = stage.landmark;
+      document.getElementById('track-gate-icon').textContent = stage.icon;
+
+      const trackContainer = document.getElementById('track-container');
+      trackContainer.className = `rounded-2xl p-4 sm:p-5 relative overflow-hidden border border-white/20 shadow-lg ${stage.themeClass}`;
+
+      if (state.timerId) clearInterval(state.timerId);
+      document.getElementById('hud-timer').textContent = '00:00';
+      state.timerId = setInterval(() => {
+        state.seconds++;
+        const m = String(Math.floor(state.seconds / 60)).padStart(2, '0');
+        const s = String(state.seconds % 60).padStart(2, '0');
+        document.getElementById('hud-timer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      showScreen('game');
+      renderChallenge();
+    }
+
+    function updateHUD() {
+      const stage = STAGES[state.stageIndex];
+      document.getElementById('hud-challenge-counter').textContent =
+        `تحدّي ${state.challengeIndex + 1} من ${stage.challenges.length}`;
+      document.getElementById('header-score').textContent = state.score;
+
+      const heartsEl = document.getElementById('hud-hearts');
+      heartsEl.innerHTML = [1, 2, 3].map(i =>
+        `<span class="${i <= state.hearts ? 'text-rose-400' : 'text-white/25'}">♥</span>`
+      ).join('');
+
+      const streakEl = document.getElementById('hud-streak');
+      if (state.streak >= 2) {
+        streakEl.classList.remove('hidden');
+        document.getElementById('hud-streak-val').textContent = state.streak;
+      } else {
+        streakEl.classList.add('hidden');
+      }
+
+      // Move avatar along track (right% from 8% -> 40% -> 70% -> 90%)
+      const positions = [8, 40, 70, 88];
+      const pos = positions[state.challengeIndex] || 8;
+      document.getElementById('track-avatar').style.right = `${pos}%`;
+      document.getElementById('track-progress-fill').style.width = `${pos + 4}%`;
+    }
+
+    /* ---------- Render Challenge ---------- */
+    function renderChallenge() {
+      const stage = STAGES[state.stageIndex];
+      const ch = stage.challenges[state.challengeIndex];
+
+      state.answeredCurrent = false;
+      state.selectedChoice = null;
+      state.selectedSequence = [];
+
+      updateHUD();
+
+      document.getElementById('challenge-subject-badge').textContent = ch.subject;
+      document.getElementById('challenge-title').textContent = ch.title;
+      document.getElementById('challenge-story').textContent = ch.story;
+
+      const hintBox = document.getElementById('hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = `💡 تلميح: ${ch.hint}`;
+
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+
+      document.getElementById('btn-submit-answer').classList.remove('hidden');
+      document.getElementById('btn-next-challenge').classList.add('hidden');
+
+      const area = document.getElementById('interactive-area');
+      area.innerHTML = '';
+
+      if (ch.type === 'balance') {
+        state.sliderValue = 15;
+        area.innerHTML = `
+          <div class="flex flex-col items-center gap-4">
+            <div class="w-full max-w-md py-6 flex flex-col items-center">
+              <div id="balance-beam" class="w-full h-3 bg-amber-800 rounded-full flex items-center justify-between px-3 relative">
+                <div class="w-16 h-12 -mt-10 rounded-xl bg-amber-200 border-2 border-amber-700 flex flex-col items-center justify-center font-bold text-xs text-amber-950 shadow">
+                  <span id="left-weight-label">15</span>
+                  <span class="text-[10px]">${ch.unit}</span>
+                </div>
+                <div class="w-16 h-12 -mt-10 rounded-xl bg-teal-200 border-2 border-teal-700 flex flex-col items-center justify-center font-bold text-xs text-teal-950 shadow">
+                  <span>${ch.leftWeightFixed}</span>
+                  <span class="text-[10px]">${ch.unit}</span>
+                </div>
+              </div>
+              <div class="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[26px] border-b-amber-900"></div>
+            </div>
+            <div class="w-full max-w-md">
+              <div class="flex justify-between text-xs font-bold text-gray-600 mb-2">
+                <span>ثقل الطرف الأيسر: <strong id="slider-readout" class="text-teal-700 text-base">15 ${ch.unit}</strong></span>
+                <span>الهدف: موازنة الجسر</span>
+              </div>
+              <input id="puzzle-slider" type="range" class="game-slider" min="${ch.min}" max="${ch.max}" step="${ch.step}" value="15" />
+            </div>
+          </div>
+        `;
+        const slider = document.getElementById('puzzle-slider');
+        const beam = document.getElementById('balance-beam');
+        const updateBeam = (val) => {
+          state.sliderValue = Number(val);
+          document.getElementById('left-weight-label').textContent = val;
+          document.getElementById('slider-readout').textContent = `${val} ${ch.unit}`;
+          const diff = ch.leftWeightFixed - Number(val);
+          const angle = Math.max(-18, Math.min(18, diff * 0.55));
+          beam.style.transform = `rotate(${angle}deg)`;
+        };
+        updateBeam(15);
+        slider.addEventListener('input', (e) => updateBeam(e.target.value));
+      }
+
+      else if (ch.type === 'slider') {
+        const initVal = ch.min + ch.step * 2;
+        state.sliderValue = initVal;
+        area.innerHTML = `
+          <div class="flex flex-col items-center gap-4">
+            <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-amber-50 to-teal-50 border-2 border-amber-300 flex flex-col items-center justify-center shadow-inner">
+              <span class="text-3xl mb-1">${ch.visual === 'solar' ? '☀️' : ch.visual === 'water' ? '💧' : '📐'}</span>
+              <span id="slider-readout" class="font-display font-black text-2xl text-teal-900">${initVal}${ch.unit}</span>
+            </div>
+            <div class="w-full max-w-md">
+              <input id="puzzle-slider" type="range" class="game-slider" min="${ch.min}" max="${ch.max}" step="${ch.step}" value="${initVal}" />
+              <div class="flex justify-between text-xs text-gray-500 mt-1.5 font-bold">
+                <span>${ch.min}${ch.unit}</span>
+                <span>${ch.max}${ch.unit}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        const slider = document.getElementById('puzzle-slider');
+        slider.addEventListener('input', (e) => {
+          state.sliderValue = Number(e.target.value);
+          document.getElementById('slider-readout').textContent = `${state.sliderValue}${ch.unit}`;
+        });
+      }
+
+      else if (ch.type === 'choice') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        ch.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn w-full py-3.5 px-4 rounded-2xl border-2 border-gray-200 bg-gray-50 hover:border-teal-500 hover:bg-teal-50 text-gray-800 font-bold text-sm sm:text-base transition cursor-pointer text-center';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            if (state.answeredCurrent) return;
+            sfx.click();
+            state.selectedChoice = opt.value;
+            grid.querySelectorAll('.choice-btn').forEach(b => {
+              b.classList.remove('border-teal-600', 'bg-teal-100', 'text-teal-950', 'ring-2', 'ring-teal-300');
+            });
+            btn.classList.add('border-teal-600', 'bg-teal-100', 'text-teal-950', 'ring-2', 'ring-teal-300');
+          });
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      else if (ch.type === 'sequence') {
+        const shuffled = [...ch.steps].sort(() => Math.random() - 0.5);
+        area.innerHTML = `
+          <div class="text-xs font-bold text-gray-500 mb-3 text-center">انقر على البطاقات بالترتيب الصحيح (من 1 إلى ${ch.steps.length})</div>
+          <div id="seq-grid" class="grid grid-cols-2 gap-3"></div>
+          <div class="mt-3 text-center">
+            <button id="btn-reset-seq" type="button" class="text-xs font-bold text-teal-700 underline cursor-pointer">إعادة ترتيب الاختيارات</button>
+          </div>
+        `;
+        const grid = document.getElementById('seq-grid');
+        const renderSeqButtons = () => {
+          grid.innerHTML = '';
+          shuffled.forEach(item => {
+            const orderIdx = state.selectedSequence.indexOf(item.id);
+            const isSelected = orderIdx !== -1;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `relative p-3.5 rounded-2xl border-2 text-center font-bold text-xs sm:text-sm transition cursor-pointer flex flex-col items-center gap-1.5 ${
+              isSelected
+                ? 'border-teal-600 bg-teal-100 text-teal-950'
+                : 'border-gray-200 bg-gray-50 hover:border-amber-400 text-gray-800'
+            }`;
+            btn.innerHTML = `
+              ${isSelected ? `<span class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-teal-700 text-white text-xs flex items-center justify-center font-black">${orderIdx + 1}</span>` : ''}
+              <span class="text-2xl">${item.icon}</span>
+              <span>${item.label}</span>
+            `;
+            btn.addEventListener('click', () => {
+              if (state.answeredCurrent) return;
+              sfx.click();
+              if (isSelected) {
+                state.selectedSequence = state.selectedSequence.filter(id => id !== item.id);
+              } else {
+                state.selectedSequence.push(item.id);
+              }
+              renderSeqButtons();
+            });
+            grid.appendChild(btn);
+          });
+        };
+        renderSeqButtons();
+        document.getElementById('btn-reset-seq').addEventListener('click', () => {
+          if (state.answeredCurrent) return;
+          state.selectedSequence = [];
+          renderSeqButtons();
+        });
+      }
+    }
+
+    /* ---------- Check Answer ---------- */
+    function checkAnswer() {
+      if (state.answeredCurrent) return;
+      const stage = STAGES[state.stageIndex];
+      const ch = stage.challenges[state.challengeIndex];
+      const feedbackBox = document.getElementById('feedback-box');
+      let isCorrect = false;
+
+      if (ch.type === 'choice') {
+        if (state.selectedChoice === null) {
+          showFeedback(false, 'اختر إجابة أولاً ثم اضغط على «تحقق من الإجابة»!');
+          return;
+        }
+        isCorrect = state.selectedChoice === ch.correct;
+      } else if (ch.type === 'balance') {
+        isCorrect = state.sliderValue === ch.target;
+      } else if (ch.type === 'slider') {
+        isCorrect = Math.abs(state.sliderValue - ch.target) <= (ch.tolerance || 0);
+      } else if (ch.type === 'sequence') {
+        if (state.selectedSequence.length < ch.steps.length) {
+          showFeedback(false, 'رتّب جميع البطاقات أولاً قبل التحقق!');
+          return;
+        }
+        isCorrect = state.selectedSequence.every((id, idx) => id === ch.correctOrder[idx]);
+      }
+
+      if (isCorrect) {
+        sfx.success();
+        state.answeredCurrent = true;
+        state.streak++;
+        const earned = 100 * Math.min(3, state.streak);
+        state.stageScore += earned;
+        state.score += earned;
+        updateHUD();
+        showFeedback(true, `🎉 إجابة صحيحة (+${earned} نقطة)! ${ch.explanation}`);
+        document.getElementById('btn-submit-answer').classList.add('hidden');
+        document.getElementById('btn-next-challenge').classList.remove('hidden');
+      } else {
+        sfx.error();
+        state.streak = 0;
+        if (state.hearts > 1) state.hearts--;
+        updateHUD();
+        const card = document.getElementById('challenge-card');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+        showFeedback(false, 'محاولة قريبة! جرّب الاستعانة بزر «تلميح تعليمي» وحاول مرة أخرى.');
+      }
+    }
+
+    function showFeedback(ok, text) {
+      const box = document.getElementById('feedback-box');
+      box.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+      box.classList.add('border');
+      if (ok) {
+        box.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-300');
+      } else {
+        box.classList.add('bg-rose-100', 'text-rose-900', 'border-rose-300');
+      }
+      box.textContent = text;
+    }
+
+    /* ---------- Confetti Celebration ---------- */
+    function launchConfetti() {
+      const colors = ['#F5CB6C', '#17A29F', '#FFFFFF', '#D47B52', '#4CE0D2'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${2 + Math.random() * 2}s`;
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    /* ---------- Complete Stage ---------- */
+    function finishStage() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      sfx.victory();
+      launchConfetti();
+
+      const stage = STAGES[state.stageIndex];
+      const earnedStars = state.hearts === 3 ? 3 : state.hearts === 2 ? 2 : 1;
+
+      if (earnedStars > progress.stars[state.stageIndex]) {
+        progress.stars[state.stageIndex] = earnedStars;
+      }
+      progress.badges[state.stageIndex] = true;
+      if (state.stageIndex + 1 > progress.unlockedStage && state.stageIndex + 1 < STAGES.length) {
+        progress.unlockedStage = state.stageIndex + 1;
+      }
+      if (state.score > progress.highScore) {
+        progress.highScore = state.score;
+      }
+      saveProgress();
+
+      document.getElementById('result-badge-icon').textContent = stage.icon;
+      document.getElementById('result-title').textContent = `أحسنت! أتممت ${stage.title}`;
+      document.getElementById('result-subtitle').textContent =
+        `لقد فتحت ${stage.landmark} بنجاح وحصلت على ${stage.badgeName}!`;
+      document.getElementById('result-score').textContent = state.stageScore;
+      document.getElementById('result-time').textContent = document.getElementById('hud-timer').textContent;
+      document.getElementById('result-badge-name').textContent = stage.badgeName;
+
+      document.getElementById('result-stars').innerHTML = [1, 2, 3]
+        .map(n => `<span class="${n <= earnedStars ? 'text-amber-300' : 'text-white/25'}">★</span>`)
+        .join('');
+
+      const nextBtn = document.getElementById('btn-result-next');
+      if (state.stageIndex + 1 < STAGES.length) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = `المرحلة التالية: ${STAGES[state.stageIndex + 1].title}`;
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+
+      showScreen('result');
+    }
+
+    /* ---------- Event Listeners ---------- */
+    document.getElementById('btn-start').addEventListener('click', () => {
+      sfx.click();
+      renderStageMap();
+      showScreen('map');
+    });
+
+    document.getElementById('btn-home-top').addEventListener('click', () => {
+      sfx.click();
+      showScreen('menu');
+    });
+
+    document.getElementById('btn-back-map').addEventListener('click', () => {
+      sfx.click();
+      renderStageMap();
+      showScreen('map');
+    });
+
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      sfx.click();
+      document.getElementById('hint-box').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-submit-answer').addEventListener('click', checkAnswer);
+
+    document.getElementById('btn-next-challenge').addEventListener('click', () => {
+      sfx.click();
+      const stage = STAGES[state.stageIndex];
+      if (state.challengeIndex + 1 < stage.challenges.length) {
+        state.challengeIndex++;
+        renderChallenge();
+      } else {
+        finishStage();
+      }
+    });
+
+    document.getElementById('btn-result-next').addEventListener('click', () => {
+      sfx.click();
+      startStage(state.stageIndex + 1);
+    });
+    document.getElementById('btn-result-map').addEventListener('click', () => {
+      sfx.click();
+      renderStageMap();
+      showScreen('map');
+    });
+    document.getElementById('btn-result-replay').addEventListener('click', () => {
+      sfx.click();
+      startStage(state.stageIndex);
+    });
+
+    // Sound Toggle
+    document.getElementById('btn-sound').addEventListener('click', () => {
+      sfx.muted = !sfx.muted;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', sfx.muted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !sfx.muted);
+    });
+
+    // Modal controls
+    const modal = document.getElementById('modal-how-to');
+    document.getElementById('btn-how-to').addEventListener('click', () => {
+      sfx.click();
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('btn-modal-ok').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Initial UI sync
+    updateHeaderAndMenuStats();
+  </script>
+</body>
+</html>
