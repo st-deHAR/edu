@@ -1290,5 +1290,100 @@
     // Initial UI sync
     updateHeaderAndMenuStats();
   </script>
+
+
+<style>
+body.day{background:linear-gradient(160deg,#BFE8EC,#FDF3DC 55%,#EDC67E)}
+body.day .glass-panel{background:rgba(7,68,69,.9)}
+body.day header .text-amber-200{color:#074445}
+body.day header [class*="text-white/75"],body.day footer,body.day #screen-map>div:first-child *{color:#4A2C0A}
+body.night{background:linear-gradient(160deg,#020B14,#08202B 55%,#241A33)}
+body.night .glass-light,body.night #interactive-area{background:#0F2530;border-color:#2C4A58}
+body.night .glass-light :is(h3,p,li,.text-gray-600){color:#E5E7EB}
+body.night .choice-btn:not(.bg-teal-100),body.night #seq-grid button:not(.bg-teal-100){background:#16323F;color:#F3F4F6;border-color:#3B5968}
+body.night :is(.theme-diriyah,.theme-alula,.theme-jeddah){filter:brightness(.75)}
+</style>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// 1) تصحيح المعلومة العلمية: زاوية اللوح وملوحة ماء الشرب
+Object.assign(STAGES[1].challenges[0], {
+  story: 'ارتفاع الشمس الآن 45° فوق الأفق. كم يميل اللوح عن الأرض لتسقط الأشعة عمودياً عليه؟',
+  hint: 'ميل اللوح = 90° ناقص ارتفاع الشمس.',
+  explanation: '90° − 45° = 45°، فتسقط الأشعة عمودياً على اللوح.' });
+Object.assign(STAGES[2].challenges[1], {
+  story: 'الحد المقبول للأملاح الذائبة في ماء الشرب 1000 ملجم/لتر. اضبط المؤشر على أعلى قيمة مقبولة.',
+  hint: '1000 ملجم تساوي جراماً واحداً في كل لتر.',
+  min: 500, max: 5000, step: 500, target: 1000, unit: ' ملجم/لتر',
+  explanation: 'ممتاز! ما فوق هذا الحد يحتاج إلى مزيد من التحلية.' });
+
+// 2) النقاط لا تتكرر عند إعادة اللعب
+if (!progress.best) { progress.best = [0, 0, 0]; progress.highScore = 0; }
+let mistakes = 0;
+const retry = document.createElement('button');
+retry.className = 'hidden btn-gold px-7 py-3 rounded-2xl font-extrabold';
+retry.textContent = 'أعد المرحلة';
+retry.onclick = () => startStage(state.stageIndex);
+$('btn-submit-answer').after(retry);
+
+const _start = startStage;
+startStage = i => { mistakes = 0; state.score = sum(progress.best) - progress.best[i]; _start(i); };
+const _finish = finishStage;
+finishStage = () => {
+  const i = state.stageIndex;
+  progress.best[i] = Math.max(progress.best[i], state.stageScore);
+  _finish(); state.score = sum(progress.best); updateHeaderAndMenuStats();
+};
+
+// 3) المستكشف يصل إلى البوابة
+const _hud = updateHUD;
+updateHUD = () => {
+  _hud();
+  const p = [8, 40, 70, 88][state.challengeIndex + (state.answeredCurrent && state.hearts > 0 ? 1 : 0)];
+  $('track-avatar').style.right = p + '%';
+  $('track-progress-fill').style.width = p + 4 + '%';
+};
+
+// 4) الأرواح تنتهي فعلاً
+const _feedback = showFeedback;
+showFeedback = (ok, text) => {
+  if (!ok && text.startsWith('محاولة') && ++mistakes >= 3) {
+    state.hearts = 0; state.answeredCurrent = true; clearInterval(state.timerId); updateHUD();
+    text = 'انتهت الأرواح! أعد المرحلة وحاول من جديد.';
+    $('btn-submit-answer').classList.add('hidden'); retry.classList.remove('hidden');
+  }
+  _feedback(ok, text);
+};
+
+// 5) اتجاه الميزان كان معكوساً
+const _render = renderChallenge;
+renderChallenge = () => { retry.classList.add('hidden'); _render(); const b = $('balance-beam'); if (b) b.dir = 'ltr'; };
+
+// 6) الصوت على الآيفون
+document.addEventListener('click', () => { sfx.init(); if (sfx.ctx?.state === 'suspended') sfx.ctx.resume(); }, true);
+
+// 7) زر الليلي والنهاري
+const btn = document.createElement('button');
+btn.className = 'glass-panel rounded-full w-9 h-9';
+btn.setAttribute('aria-label', 'تبديل الوضع الليلي والنهاري');
+$('btn-sound').before(btn);
+const setTheme = t => {
+  document.body.classList.toggle('night', t === 'night');
+  document.body.classList.toggle('day', t === 'day');
+  btn.textContent = t === 'night' ? '☀️' : '🌙';
+  try { localStorage.setItem('dirah_theme', t); } catch (e) {}
+};
+let saved; try { saved = localStorage.getItem('dirah_theme'); } catch (e) {}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'));
+btn.onclick = () => setTheme(document.body.classList.contains('night') ? 'day' : 'night');
+
+updateHeaderAndMenuStats();
+})();
+</script>
+
+
+  
 </body>
 </html>
