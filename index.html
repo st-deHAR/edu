@@ -89,18 +89,36 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 <body>
 <div class="wrap">
   <div class="top">
-    <div style="display:flex;align-items:center;gap:8px">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0">
+    <div class="brand-logos" style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <img
+        id="logo-moe"
+        src="data:image/png;base64,PASTE_MOE_BASE64_HERE"
+        alt="شعار وزارة التعليم"
+        style="height:36px;max-width:92px;object-fit:contain;background:#fff;border-radius:8px;padding:2px 6px;border:1px solid var(--line)"
+        onerror="this.style.display='none'"
+      >
+      <img
+        id="logo-safwa"
+        src="data:image/png;base64,PASTE_SAFWA_BASE64_HERE"
+        alt="شعار مدرسة معالم الصفوة"
+        style="height:36px;width:36px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;border:1px solid var(--line)"
+        onerror="this.style.display='none'"
+      >
+    </div>
+    <div style="min-width:0">
       <div class="badge">نيوم • لاعبان</div>
       <b>🧱 مهندسو نيوم: ابنِ بيتك</b>
     </div>
-    <div style="display:flex;gap:6px">
-      <button class="ib" id="bQ" aria-label="الاختبار القبلي" title="اختبار قبلي">📝</button>
-      <button class="ib" id="bP" aria-label="تقرير المعلم" title="تقرير المعلم">📊</button>
-      <button class="ib" id="bH" aria-label="شرح" title="شرح">؟</button>
-      <button class="ib" id="bT" aria-label="الوضع" title="تبديل الوضع">◐</button>
-    </div>
   </div>
-
+  <div style="display:flex;gap:6px;flex-shrink:0">
+    <button class="ib" id="bQ" aria-label="الاختبار القبلي" title="اختبار قبلي">📝</button>
+    <button class="ib" id="bP" aria-label="تقرير المعلم" title="تقرير المعلم">📊</button>
+    <button class="ib" id="bH" aria-label="شرح" title="شرح">؟</button>
+    <button class="ib" id="bT" aria-label="الوضع" title="تبديل الوضع">◐</button>
+  </div>
+</div>
+  
   <!-- شريط اللاعبين (طالب 1 ضد طالب 2) -->
   <div class="players" id="playersBar">
     <div class="pcard p1 active" id="pc0" data-p="0">
